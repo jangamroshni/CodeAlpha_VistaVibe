@@ -1,0 +1,526 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Nerko One", cursive;
+            font-weight: 400;
+            font-size: large;
+            font-style: normal;
+        }
+
+        body {
+            background: url('https://images.unsplash.com/photo-1506748686214e9b5350e3b') no-repeat center center fixed;
+            background-size: cover;
+            background-color: #f4f4f4;
+            padding: 1rem;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+
+        .gallery-container, .settings-page, .about-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: none;
+            position: relative;
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 0.5rem;
+        }
+
+        .gallery-container.active, .settings-page.active, .about-page.active {
+            display: block;
+        }
+
+        /* Top Navbar Styles */
+        .top-navbar {
+            background-color: #f8f8f8;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .top-navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 0.625rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .top-navbar ul li {
+            display: inline;
+        }
+
+        .top-navbar ul li button {
+            background: none;
+            border: none;
+            color: #333;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.3125rem 0.9375rem;
+            border-radius: 0.3125rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .top-navbar ul li button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 0.3125rem 0.625rem;
+            border: 1px solid #ccc;
+            border-radius: 0.3125rem 0 0 0.3125rem;
+            outline: none;
+            font-size: 0.875rem;
+            width: 100%;
+            max-width: 10rem;
+        }
+
+        .search-bar button {
+            padding: 0.3125rem 0.625rem;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-radius: 0 0.3125rem 0.3125rem 0;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .search-bar button:hover {
+            background-color: #555;
+        }
+
+        /* Banner Styles */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 12.5rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(70%);
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.5);
+        }
+
+        .banner-text h1 {
+            font-size: 2rem;
+            margin-bottom: 0.625rem;
+            font-weight: bold;
+        }
+
+        .banner-text p {
+            font-size: 1.125rem;
+        }
+
+        /* Horizontal Navbar Styles */
+        .navbar {
+            background: linear-gradient(90deg, #333, #555);
+            padding: 0.625rem 1rem;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 3.75rem;
+            z-index: 1500;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 0.625rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .navbar ul li button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 0.9375rem;
+            border-radius: 1.5625rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .navbar ul li button:hover {
+            background-color: #007bff;
+            transform: translateY(-0.125rem);
+        }
+
+        .navbar ul li button.active {
+            background-color: #007bff;
+            box-shadow: 0 0 0.625rem rgba(0, 123, 255, 0.5);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Fixed 4 columns */
+            gap: 0.9375rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.625rem;
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 9.375rem;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(80%);
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.3125rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 0.75rem;
+        }
+
+        .gallery-item:hover .caption {
+            opacity: 1;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 0.625rem;
+        }
+
+        .lightbox-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 0.625rem;
+        }
+
+        .lightbox-controls button {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 0.625rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            border-radius: 50%;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 0.625rem;
+            right: 0.625rem;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 0.625rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            border-radius: 50%;
+        }
+
+        /* Settings Page Styles */
+        .settings-page {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+
+        /* About Page Styles */
+        .about-page {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(4, 1fr); /* Maintain 4 columns up to 1024px */
+            }
+
+            .gallery-item img {
+                height: 7.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .gallery-container, .settings-page, .about-page {
+                padding: 0.5rem;
+            }
+
+            .top-navbar {
+                padding: 0.3125rem 0.5rem;
+            }
+
+            .top-navbar ul {
+                gap: 0.3125rem;
+            }
+
+            .top-navbar ul li button {
+                font-size: 0.75rem;
+                padding: 0.1875rem 0.625rem;
+            }
+
+            .search-bar input {
+                padding: 0.1875rem 0.3125rem;
+                font-size: 0.75rem;
+            }
+
+            .search-bar button {
+                padding: 0.1875rem 0.3125rem;
+                font-size: 0.75rem;
+            }
+
+            .banner {
+                height: 9.375rem;
+            }
+
+            .banner-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .banner-text p {
+                font-size: 0.875rem;
+            }
+
+            .navbar {
+                padding: 0.3125rem 0.5rem;
+                top: 3.125rem;
+            }
+
+            .navbar ul {
+                gap: 0.3125rem;
+            }
+
+            .navbar ul li button {
+                font-size: 0.75rem;
+                padding: 0.3125rem 0.625rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(4, 1fr); /* Maintain 4 columns */
+                gap: 0.625rem;
+            }
+
+            .gallery-item img {
+                height: 6rem;
+            }
+
+            .gallery-item .caption {
+                font-size: 0.625rem;
+                padding: 0.1875rem;
+            }
+
+            .lightbox-controls button, .close-btn {
+                font-size: 1rem;
+                padding: 0.5rem;
+            }
+
+            .settings-page, .about-page {
+                padding: 0.5rem;
+                font-size: 0.875rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-navbar ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .search-bar {
+                width: 100%;
+                margin: 0.3125rem 0;
+            }
+
+            .search-bar input {
+                width: 70%;
+                max-width: none;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .banner-text h1 {
+                font-size: 1.25rem;
+            }
+
+            .banner-text p {
+                font-size: 0.75rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr); /* Reduce to 2 columns on very small screens */
+            }
+
+            .gallery-item img {
+                height: 5rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .banner {
+                height: 6.25rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr); /* Maintain 2 columns */
+            }
+
+            .gallery-item img {
+                height: 4.5rem;
+            }
+
+            .top-navbar ul li button {
+                font-size: 0.625rem;
+                padding: 0.125rem 0.5rem;
+            }
+
+            .search-bar input, .search-bar button {
+                font-size: 0.625rem;
+                padding: 0.125rem 0.25rem;
+            }
+        }
+        
+       
+
+        
+
+
+
+
+       /* <div class="gallery-container active">
+        <div class="gallery">
+            <div class="gallery-item" data-category="nature">
+                <img src="img1 (1).jpg" alt="Nature 1">
+                <div class="caption">Nature Landscape</div>
+            </div>
+            <div class="gallery-item" data-category="art">
+                <img src="img7.jpg" alt="Art 2">
+                <div class="caption">Modern Art</div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="img2.jpg" alt="City 1">
+                <div class="caption">City Skyline</div>
+            </div>
+            <div class="gallery-item" data-category="nature">
+                <img src="img4.jpg" alt="Nature 2">
+                <div class="caption">Forest Path</div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="img5.jpg" alt="City 2">
+                <div class="caption">Urban Street</div>
+            </div>
+            <div class="gallery-item" data-category="">
+                <img src="img3.jpg" alt="Art 1">
+                <div class="caption">Bridge at Night</div>
+            </div>
+            <div class="gallery-item" data-category="nature">
+                <img src="img9.jpg" alt="Art 2">
+                <div class="caption">Travel</div>
+            </div>
+            <div class="gallery-item" data-category="art">
+                <img src="img8.jpg" alt="Art 2">
+                <div class="caption">Sculpture Art</div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&family=Nerko+One&family=Savate:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+
+
+
+
+font-family: "Nerko One", cursive;
+            font-weight: 400;
+            font-size: large;
+            font-style: normal;
+    */

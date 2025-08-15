@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VistaVibe - Responsive Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nerko+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nerko One', cursive;
+            background-color: #f4f4f4;
+            line-height: 1.6;
+        }
+
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-navbar img {
+            height: 4rem;
+            width: auto;
+        }
+
+        .top-navbar ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .top-navbar ul li button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-bar input {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .search-bar button {
+            padding: 0.5rem 1rem;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .banner {
+            position: relative;
+            width: 100%;
+            max-height: 400px;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            max-height: 400px;
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .banner-text p {
+            font-size: 1.2rem;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            background-color: #fff;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .filter-btn.active {
+            background-color: #333;
+            color: white;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .zigzag {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .image {
+            width: 45%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-section {
+            background-color: black;
+            color: white;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+
+        .card {
+            max-width: 500px;
+            padding: 1.5rem;
+        }
+
+        .card.left {
+            margin-left: 1rem;
+        }
+
+        .card.right {
+            margin-left: auto;
+            margin-right: 1rem;
+        }
+
+        .card h1 {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin: 0.4rem 0;
+            line-height: 1.5;
+        }
+
+        .divider {
+            border-top: 1px solid #555;
+            margin: 1rem 0;
+        }
+
+        .dropdown {
+            display: flex;
+            justify-content: flex-end;
+            padding: 1rem;
+        }
+
+        .dropdown select {
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .settings-page,
+        .about-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .settings-page h2,
+        .about-page h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .settings-page p,
+        .about-page p {
+            font-size: 1rem;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 8px;
+        }
+
+        .lightbox-controls {
+            position: absolute;
+            bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .lightbox-controls button,
+        .close-btn {
+            background: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .top-navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .top-navbar img {
+                height: 3rem;
+            }
+
+            .top-navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .banner-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .banner-text p {
+                font-size: 1rem;
+            }
+
+            .navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .image {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .card-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .card.right {
+                margin-left: 1rem;
+                margin-top: 1rem;
+            }
+
+            .card h1 {
+                font-size: 1.6rem;
+            }
+
+            .card p {
+                font-size: 0.9rem;
+            }
+
+            .dropdown {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-navbar img {
+                height: 2.5rem;
+            }
+
+            .top-navbar ul li button,
+            .search-bar button,
+            .filter-btn {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .banner-text h1 {
+                font-size: 1.4rem;
+            }
+
+            .banner-text p {
+                font-size: 0.9rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .image {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .card h1 {
+                font-size: 1.4rem;
+            }
+
+            .card p {
+                font-size: 0.85rem;
+            }
+
+            .settings-page h2,
+            .about-page h2 {
+                font-size: 1.5rem;
+            }
+
+            .settings-page p,
+            .about-page p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top-navbar">
+        <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\icon.png" alt="VistaVibe Logo" style="height: 70px;">
+        <ul>
+            <li><button id="home-btn" aria-label="Go to Home">Home</button></li>
+            <li><button id="settings-btn" aria-label="Go to Settings">Settings</button></li>
+            <li>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search..." aria-label="Search images">
+                    <button id="search-btn" aria-label="Search">Search</button>
+                </div>
+            </li>
+            <li><button id="about-us-btn" aria-label="Go to About Us">About Us</button></li>
+        </ul>
+    </nav><br>
+    <div class="banner">
+        <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img6.jpg" alt="Gallery Banner Image" loading="lazy">
+        <div class="banner-text">
+            <h1>Explore Our Gallery</h1>
+            <p>Discover stunning images from nature, city, and art</p>
+        </div>
+    </div>
+    <nav class="navbar">
+        <ul id="filter-buttons">
+            <li><button class="filter-btn active" data-category="all" aria-label="Show all images">All</button></li>
+            <li><button class="filter-btn" data-category="nature" aria-label="Show nature images">Nature</button></li>
+            <li><button class="filter-btn" data-category="city" aria-label="Show city images">City</button></li>
+            <li><button class="filter-btn" data-category="art" aria-label="Show art images">Art</button></li>
+        </ul>
+    </nav><br>
+    <div class="gallery-container active" style="width: 100%;">
+        <div class="gallery">
+            <div class="gallery-item" data-category="nature">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img1 (1).jpg" alt="Nature Landscape Image" loading="lazy">
+                <div class="caption">Nature Landscape</div>
+            </div>
+            <div class="gallery-item" data-category="art">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img7.jpg" alt="Modern Art Piece" loading="lazy">
+                <div class="caption">Modern Art</div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img2.jpg" alt="City Skyline at Dusk" loading="lazy">
+                <div class="caption">City Skyline</div>
+            </div>
+            <div class="gallery-item" data-category="nature">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img4.jpg" alt="Forest Path Scene" loading="lazy">
+                <div class="caption">Forest Path</div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img10.jpg" alt="Urban Street View" loading="lazy">
+                <div class="caption">Urban Street</div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img11.jpg" alt="Bridge at Night" loading="lazy">
+                <div class="caption">Bridge at Night</div>
+            </div>
+            <div class="gallery-item" data-category="nature">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img8.jpg" alt="Travel Landscape" loading="lazy">
+                <div class="caption">Travel</div>
+            </div>
+            <div class="gallery-item" data-category="art">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img18.jpg" alt="Sculpture Art Piece" loading="lazy">
+                <div class="caption">Sculpture Art</div>
+            </div>
+        </div>
+    </div><br>
+    <center>
+        <div>
+            <h4 style="color: rgb(243, 204, 159); font-size: 70px;">Explore New Gallary Features</h4><br>
+        </div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </center>
+    <div class="container">
+        <div class="zigzag">
+            <div class="row">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img13.jpg" alt="Image 1" class="image">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img10.jpg" alt="Image 2" class="image">
+            </div>
+            <div class="row">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img14.jpg" alt="Image 3" class="image">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img11.jpg" alt="Image 4" class="image">
+            </div>
+        </div>
+        <div class="zigzag">
+            <div class="row">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img15.jpg" alt="Image 1" class="image">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img12.jpg" alt="Image 2" class="image">
+            </div>
+            <div class="row">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img16.jpg" alt="Image 3" class="image">
+                <img src="C:\Users\Roshni\Desktop\Projects\Gallary\images\img17.jpg" alt="Image 3" class="image">
+            </div>
+        </div>
+    </div><br>
+    <div class="card-section">
+        <div class="card left" style="padding-top: 10%; padding-bottom: 10%;">
+            <h1 style="font-size: 70px; margin-top: 20%;">The world’s best online Image Gallery</h1>
+        </div>
+        <div style="margin-left: 40%; margin-top: -30%;">
+            <h1>The world’s best online stores use Shopify themes</h1><br>
+            <p>Future proof</p><br>
+            <p>Regularly updated and always works with the newest Shopify features.</p><br>
+            <p>Play before you pay</p><br>
+            <p>Customize until you love it. Only pay when you publish.</p><br>
+            <p>Blazing fast checkout</p><br>
+            <p>Speed-tested so your customers check out in record time.</p><br>
+            <p>Keep it forever</p><br>
+            <p>One-time payment, lifetime license for your store. No expiration.</p><br>
+            <p>About My Gallery</p><br>
+            <p>Welcome to My Gallery, a curated collection of stunning visuals from nature, cityscapes, and art.
+                Launched with a passion for storytelling through images, it features over 100 unique pieces, designed to
+                inspire and connect. Explore and enjoy!</p>
+        </div>
+        <div class="divider"></div>
+        <div class="dropdown">
+            <select name="drop" id="">
+                <option value="">English</option>
+                <option value="">Marathi</option>
+                <option value="">Hindi</option>
+                <option value="">Spanish</option>
+                <option value="">Italion</option>
+            </select>
+        </div>
+    </div>
+    <div class="settings-page">
+        <h2>Settings</h2>
+        <p>Adjust your preferences here. Currently, you can toggle themes or modify gallery display options.</p>
+        <label><input type="checkbox" id="dark-mode" aria-label="Toggle Dark Mode"> Enable Dark Mode</label>
+    </div>
+    <div class="about-page">
+        <h2>About Us</h2>
+        <p>Welcome to My Gallery! Established in 2023, we are passionate about showcasing a diverse collection of images
+            from nature, cityscapes, and art. Our mission is to inspire and connect people through visual storytelling.
+            As of 10:26 AM IST on Friday, August 15, 2025, we have curated over 100 unique images for your enjoyment.
+        </p>
+        <p>Contact us at: <a href="mailto:gallery@example.com">gallery@example.com</a></p>
+    </div>
+    <div class="lightbox" role="dialog" aria-label="Image Lightbox">
+        <img src="" alt="Lightbox Image">
+        <div class="lightbox-controls">
+            <button class="prev-btn" aria-label="Previous Image">&larr;</button>
+            <button class="next-btn" aria-label="Next Image">&rarr;</button>
+        </div>
+        <button class="close-btn" aria-label="Close Lightbox">&times;</button>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
